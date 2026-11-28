@@ -1,6 +1,6 @@
 // [영어, 뜻, 예문]
 const CATEGORIES = {
-  animals: { name: "동물", icon: "🐘", words: [
+  animals: { level: "elem", name: "동물", icon: "🐘", words: [
     ["elephant","코끼리","An elephant has a long nose."],
     ["giraffe","기린","The giraffe eats leaves from tall trees."],
     ["monkey","원숭이","The monkey likes bananas."],
@@ -18,7 +18,7 @@ const CATEGORIES = {
     ["camel","낙타","A camel can walk in the desert."],
     ["lion","사자","The lion is the king of animals."]
   ]},
-  jobs: { name: "직업", icon: "👩‍🚀", words: [
+  jobs: { level: "elem", name: "직업", icon: "👩‍🚀", words: [
     ["teacher","선생님","My teacher is very kind."],
     ["doctor","의사","The doctor helps sick people."],
     ["nurse","간호사","The nurse works at a hospital."],
@@ -36,7 +36,7 @@ const CATEGORIES = {
     ["reporter","기자","The reporter asks many questions."],
     ["soldier","군인","The soldier protects our country."]
   ]},
-  school: { name: "학교", icon: "🏫", words: [
+  school: { level: "elem", name: "학교", icon: "🏫", words: [
     ["subject","과목","My favorite subject is science."],
     ["science","과학","We do experiments in science class."],
     ["history","역사","I read a history book."],
@@ -54,7 +54,7 @@ const CATEGORIES = {
     ["grade","학년, 성적","I am in the sixth grade."],
     ["principal","교장 선생님","The principal gave a speech."]
   ]},
-  food: { name: "음식", icon: "🍕", words: [
+  food: { level: "elem", name: "음식", icon: "🍕", words: [
     ["breakfast","아침 식사","I eat breakfast at seven."],
     ["lunch","점심 식사","We have lunch at school."],
     ["dinner","저녁 식사","Dinner is ready!"],
@@ -72,7 +72,7 @@ const CATEGORIES = {
     ["cheese","치즈","Mice love cheese."],
     ["chocolate","초콜릿","I got a chocolate cake."]
   ]},
-  feelings: { name: "감정·성격", icon: "😊", words: [
+  feelings: { level: "elem", name: "감정·성격", icon: "😊", words: [
     ["happy","행복한","I am happy today."],
     ["sad","슬픈","The movie was sad."],
     ["angry","화난","Dad looks angry."],
@@ -90,7 +90,7 @@ const CATEGORIES = {
     ["careful","조심하는","Be careful on the stairs."],
     ["famous","유명한","He is a famous singer."]
   ]},
-  verbs: { name: "동사", icon: "🏃", words: [
+  verbs: { level: "elem", name: "동사", icon: "🏃", words: [
     ["travel","여행하다","I want to travel to Japan."],
     ["visit","방문하다","We visit our grandmother every month."],
     ["enjoy","즐기다","I enjoy playing soccer."],
@@ -108,7 +108,7 @@ const CATEGORIES = {
     ["wash","씻다","Wash your hands."],
     ["win","이기다","Our team will win."]
   ]},
-  places: { name: "장소·자연", icon: "🏝️", words: [
+  places: { level: "elem", name: "장소·자연", icon: "🏝️", words: [
     ["mountain","산","The mountain is covered with snow."],
     ["river","강","A river runs through the city."],
     ["island","섬","Jeju is a beautiful island."],
@@ -127,3 +127,151 @@ const CATEGORIES = {
     ["farm","농장","There are cows on the farm."]
   ]}
 };
+
+// ---------- 중학교 수준 ----------
+Object.assign(CATEGORIES, {
+  m_verbs: { level: "mid", name: "핵심 동사", icon: "⚡", words: [
+    ["achieve","성취하다, 달성하다","She worked hard to achieve her goal."],
+    ["develop","발전시키다, 개발하다","They develop new software."],
+    ["improve","향상시키다","I want to improve my English."],
+    ["protect","보호하다","We must protect the environment."],
+    ["support","지지하다, 지원하다","My parents always support me."],
+    ["provide","제공하다","The school provides free lunch."],
+    ["require","요구하다, 필요로 하다","This job requires patience."],
+    ["suggest","제안하다","I suggest we take a break."],
+    ["prepare","준비하다","Prepare for the test carefully."],
+    ["include","포함하다","The price includes breakfast."],
+    ["introduce","소개하다","Let me introduce my friend."],
+    ["solve","해결하다","He solved the problem quickly."],
+    ["compare","비교하다","Compare the two pictures."],
+    ["describe","묘사하다, 설명하다","Describe your best friend."],
+    ["discover","발견하다","Columbus discovered a new land."],
+    ["collect","모으다, 수집하다","He collects old coins."]
+  ]},
+  m_adj: { level: "mid", name: "형용사", icon: "🎨", words: [
+    ["important","중요한","Sleep is important for health."],
+    ["necessary","필요한","Water is necessary for life."],
+    ["dangerous","위험한","The road is dangerous at night."],
+    ["popular","인기 있는","This song is popular among teens."],
+    ["creative","창의적인","She is a creative writer."],
+    ["ordinary","평범한","It was an ordinary day."],
+    ["polite","공손한","Be polite to older people."],
+    ["honest","정직한","An honest person tells the truth."],
+    ["generous","너그러운, 후한","He is generous with his time."],
+    ["patient","인내심 있는","A good teacher is patient."],
+    ["curious","호기심 많은","Children are curious about everything."],
+    ["confident","자신감 있는","Be confident and speak loudly."],
+    ["familiar","익숙한","Your voice sounds familiar."],
+    ["available","이용 가능한","Is this seat available?"],
+    ["perfect","완벽한","Nobody is perfect."],
+    ["impossible","불가능한","It is impossible to finish in an hour."]
+  ]},
+  m_feel: { level: "mid", name: "감정·태도", icon: "🎭", words: [
+    ["disappointed","실망한","I was disappointed with the result."],
+    ["embarrassed","당황한, 창피한","She felt embarrassed in front of the class."],
+    ["jealous","질투하는","He is jealous of his brother."],
+    ["grateful","감사하는","I am grateful for your help."],
+    ["anxious","불안한","He felt anxious before the interview."],
+    ["cheerful","쾌활한","She has a cheerful smile."],
+    ["satisfied","만족한","The customer was satisfied."],
+    ["surprised","놀란","I was surprised by the news."],
+    ["relieved","안도한","We were relieved to hear the good news."],
+    ["annoyed","짜증난","I got annoyed by the noise."],
+    ["awkward","어색한","The silence was awkward."],
+    ["determined","단단히 결심한","She is determined to win."],
+    ["depressed","우울한","He felt depressed after losing."],
+    ["amazed","깜짝 놀란, 감탄한","We were amazed by the show."],
+    ["ashamed","부끄러운","He was ashamed of his lie."],
+    ["thrilled","아주 신이 난","The kids were thrilled to see the circus."]
+  ]},
+  m_society: { level: "mid", name: "사회·문화", icon: "🏛️", words: [
+    ["government","정부","The government built a new bridge."],
+    ["citizen","시민","Every citizen has rights."],
+    ["culture","문화","Korean culture is popular worldwide."],
+    ["tradition","전통","We keep this tradition every year."],
+    ["community","지역 사회","Our community helps each other."],
+    ["economy","경제","The economy is growing."],
+    ["education","교육","Education is important for the future."],
+    ["population","인구","The population of Seoul is large."],
+    ["society","사회","We live in a modern society."],
+    ["opinion","의견","What is your opinion?"],
+    ["custom","관습","It is a custom to bow in Korea."],
+    ["volunteer","자원봉사자","She works as a volunteer."],
+    ["neighbor","이웃","My neighbor is friendly."],
+    ["foreigner","외국인","The foreigner asked for directions."],
+    ["law","법","We must obey the law."],
+    ["century","세기, 100년","This is the twenty-first century."]
+  ]},
+  m_env: { level: "mid", name: "환경·자연", icon: "🌍", words: [
+    ["environment","환경","We should protect the environment."],
+    ["pollution","오염","Air pollution is a serious problem."],
+    ["recycle","재활용하다","Please recycle plastic bottles."],
+    ["energy","에너지","Solar energy is clean."],
+    ["climate","기후","The climate is changing."],
+    ["earthquake","지진","The earthquake shook the building."],
+    ["volcano","화산","The volcano erupted last year."],
+    ["disaster","재난, 재해","A flood is a natural disaster."],
+    ["resource","자원","Water is a valuable resource."],
+    ["planet","행성","Earth is a planet."],
+    ["universe","우주","The universe is huge."],
+    ["temperature","온도, 기온","The temperature dropped below zero."],
+    ["waste","쓰레기, 낭비하다","Don't waste water."],
+    ["extinct","멸종된","Dinosaurs are extinct."],
+    ["surface","표면","The surface of the moon is dry."],
+    ["atmosphere","대기, 분위기","The atmosphere protects the Earth."]
+  ]},
+  m_tech: { level: "mid", name: "과학·기술", icon: "🔬", words: [
+    ["technology","기술","Technology changes our lives."],
+    ["invention","발명품","The telephone was a great invention."],
+    ["experiment","실험","We did an experiment in class."],
+    ["research","연구, 조사","Scientists do research on space."],
+    ["system","체계, 시스템","The school uses a new system."],
+    ["device","장치, 기기","This device charges your phone."],
+    ["information","정보","I found useful information online."],
+    ["software","소프트웨어","Update your software."],
+    ["battery","배터리","My phone battery is low."],
+    ["electricity","전기","We use electricity every day."],
+    ["machine","기계","The machine is making noise."],
+    ["digital","디지털의","I bought a digital camera."],
+    ["signal","신호","There is no signal here."],
+    ["method","방법","This is an easy method."],
+    ["result","결과","The result was surprising."],
+    ["evidence","증거","There is no evidence."]
+  ]},
+  m_health: { level: "mid", name: "건강·몸", icon: "💊", words: [
+    ["health","건강","Health is more important than money."],
+    ["exercise","운동(하다)","Exercise every day."],
+    ["medicine","약","Take this medicine after meals."],
+    ["disease","질병","The disease spread quickly."],
+    ["injury","부상","He missed the game due to an injury."],
+    ["symptom","증상","A cough is a symptom of a cold."],
+    ["diet","식단, 다이어트","A healthy diet includes vegetables."],
+    ["muscle","근육","Exercise builds muscle."],
+    ["stomach","위, 배","My stomach hurts."],
+    ["headache","두통","I have a terrible headache."],
+    ["fever","열","She has a high fever."],
+    ["habit","습관","Brushing teeth is a good habit."],
+    ["recover","회복하다","He is recovering from the flu."],
+    ["allergy","알레르기","I have an allergy to peanuts."],
+    ["vitamin","비타민","Oranges have a lot of vitamin C."],
+    ["rest","휴식, 쉬다","You need to rest."]
+  ]},
+  m_travel: { level: "mid", name: "여행·역사", icon: "🧳", words: [
+    ["journey","여정, 여행","The journey took three days."],
+    ["passport","여권","Don't forget your passport."],
+    ["luggage","짐, 수하물","Where is my luggage?"],
+    ["tourist","관광객","Many tourists visit Jeju."],
+    ["destination","목적지","We reached our destination."],
+    ["adventure","모험","They went on an adventure."],
+    ["foreign","외국의","I want to learn a foreign language."],
+    ["reservation","예약","I made a reservation for two."],
+    ["souvenir","기념품","I bought a souvenir for my friend."],
+    ["ancient","고대의","The museum has ancient tools."],
+    ["palace","궁전","We visited the royal palace."],
+    ["temple","사원, 절","The temple is on the mountain."],
+    ["statue","동상","There is a statue in the park."],
+    ["festival","축제","The festival starts tomorrow."],
+    ["during","~하는 동안","I slept during the movie."],
+    ["although","비록 ~이지만","Although it rained, we went out."]
+  ]}
+});

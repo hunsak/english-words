@@ -1,12 +1,13 @@
 "use strict";
 const $app = document.getElementById("app");
 const KEY = "engword.v1";
-const ALL = Object.entries(CATEGORIES).flatMap(([k, c]) => c.words.map(([w, m, e]) => ({ w, m, e, cat: k })));
+const ALL = Object.entries(CATEGORIES).flatMap(([k, c]) => c.words.map(([w, m, e]) => ({ w, m, e, cat: k, lv: c.level })));
+const LEVELS = { elem: "🌱 초등", mid: "🎓 중등" };
 const ROUND = 10, LEVEL_XP = 200;
 
 /* ---------- 저장 ---------- */
 let S = (() => {
-  const d = { xp: 0, streak: 0, last: "", prog: {}, sel: Object.keys(CATEGORIES) };
+  const d = { xp: 0, streak: 0, last: "", prog: {}, lv: "elem", off: [] };
   try { return Object.assign(d, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch { return d; }
 })();
 const save = () => localStorage.setItem(KEY, JSON.stringify(S));
@@ -22,9 +23,12 @@ function touchDay() {
 /* ---------- 유틸 ---------- */
 const shuffle = (a) => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const prog = (w) => S.prog[w] || { box: 0, wrong: 0 };
-const pool = () => { const p = ALL.filter((x) => S.sel.includes(x.cat)); return p.length ? p : ALL; };
-const wrongWords = () => ALL.filter((x) => { const p = prog(x.w); return p.wrong > 0 && p.box < 3; });
-const mastered = () => ALL.filter((x) => prog(x.w).box >= 3).length;
+const curAll = () => ALL.filter((x) => x.lv === S.lv);
+const pool = () => { const p = curAll().filter((x) => !S.off.includes(x.cat)); return p.length ? p : curAll(); };
+const wrongWords = () => curAll().filter((x) => { const p = prog(x.w); return p.wrong > 0 && p.box < 3; });
+const mastered = () => curAll().filter((x) => prog(x.w).box >= 3).length;
+const pickGrammar = () => GRAMMAR.filter((g) => g.lv === S.lv)
+  .map((g) => [g, prog(g.id).box + Math.random() * 2]).sort((a, b) => a[1] - b[1]).slice(0, ROUND).map((x) => x[0]);
 const pick = (n) => pool().map((x) => [x, prog(x.w).box + Math.random() * 2]).sort((a, b) => a[1] - b[1]).slice(0, n).map((x) => x[0]);
 
 let ac;
@@ -80,32 +84,40 @@ $app.addEventListener("click", (e) => {
 /* ---------- 홈 ---------- */
 function home() {
   G = null;
-  const m = mastered(), wn = wrongWords().length;
+  const m = mastered(), wn = wrongWords().length, total = curAll().length;
+  const cats = Object.entries(CATEGORIES).filter(([, c]) => c.level === S.lv);
   $app.innerHTML = `
     <h1>🌟 영어 단어 탐험</h1>
-    <p class="sub">초등 6학년 필수 단어 ${ALL.length}개</p>
+    <div class="chips" style="margin:8px 0 14px">${Object.entries(LEVELS).map(([k, n]) =>
+      `<button class="chip ${S.lv === k ? "on" : ""}" style="flex:1;font-size:17px;text-align:center" data-a="lv" data-k="${k}">${n}</button>`).join("")}</div>
     <div class="stats">
       <div class="stat"><b>Lv.${level()}</b><span>레벨</span></div>
       <div class="stat"><b>🔥 ${S.streak}</b><span>연속 학습일</span></div>
-      <div class="stat"><b>${m}/${ALL.length}</b><span>외운 단어</span></div>
+      <div class="stat"><b>${m}/${total}</b><span>외운 단어</span></div>
     </div>
     <div class="bar"><i style="width:${(S.xp % LEVEL_XP) / LEVEL_XP * 100}%"></i></div>
     <div class="label">공부할 주제 (여러 개 선택 가능)</div>
-    <div class="chips">${Object.entries(CATEGORIES).map(([k, c]) =>
-      `<button class="chip ${S.sel.includes(k) ? "on" : ""}" data-a="cat" data-k="${k}">${c.icon} ${c.name}</button>`).join("")}</div>
+    <div class="chips">${cats.map(([k, c]) =>
+      `<button class="chip ${S.off.includes(k) ? "" : "on"}" data-a="cat" data-k="${k}">${c.icon} ${c.name}</button>`).join("")}</div>
     <div class="label">게임 고르기</div>
     <div class="modes">
       <button class="mode" data-a="start" data-m="card">📖 단어 카드<small>보고, 듣고, 익히기</small></button>
       <button class="mode" data-a="start" data-m="quiz">🎯 퀴즈<small>4지선다</small></button>
       <button class="mode" data-a="start" data-m="spell">🔤 스펠링<small>글자 맞추기</small></button>
       <button class="mode" data-a="start" data-m="match">🧩 짝 맞추기<small>영어 ↔ 뜻</small></button>
+      <button class="mode" style="grid-column:1/-1;background:linear-gradient(135deg,#55efc4,#00b894)" data-a="start" data-m="grammar">✏️ 문법 퀴즈<small>빈칸 채우기 + 해설</small></button>
       <button class="mode alt" style="grid-column:1/-1" data-a="notes">📝 오답 노트 (${wn}개)<small>틀린 단어 다시 도전</small></button>
     </div>`;
 }
+act.lv = (el) => { S.lv = el.dataset.k; save(); home(); };
 act.cat = (el) => {
-  const k = el.dataset.k, i = S.sel.indexOf(k);
-  if (i >= 0) { if (S.sel.length > 1) S.sel.splice(i, 1); else return toast("주제를 하나는 골라야 해요"); }
-  else S.sel.push(k);
+  const k = el.dataset.k, i = S.off.indexOf(k);
+  if (i >= 0) S.off.splice(i, 1);
+  else {
+    const left = Object.entries(CATEGORIES).filter(([kk, c]) => c.level === S.lv && kk !== k && !S.off.includes(kk));
+    if (!left.length) return toast("주제를 하나는 골라야 해요");
+    S.off.push(k);
+  }
   save(); home();
 };
 act.home = home;
@@ -116,9 +128,9 @@ function startGame(mode, list) {
   G = { mode, list: mode === "match" ? list.slice(0, 6) : list, i: 0, score: 0, correct: 0, combo: 0, wrongRoute: !!list.fromNotes };
   show();
 }
-act.start = (el) => startGame(el.dataset.m);
+act.start = (el) => startGame(el.dataset.m, el.dataset.m === "grammar" ? pickGrammar() : null);
 function show() {
-  ({ card: showCard, quiz: showQuiz, spell: showSpell, match: showMatch }[G.mode])();
+  ({ card: showCard, quiz: showQuiz, spell: showSpell, match: showMatch, grammar: showGrammar }[G.mode])();
 }
 function head() {
   const total = G.list.length;
@@ -139,7 +151,38 @@ function finish() {
     <div class="row"><button class="btn ghost" data-a="home">홈으로</button>
     <button class="btn" data-a="again">다시 하기</button></div></div>`;
 }
-act.again = () => startGame(G.mode);
+act.again = () => startGame(G.mode, G.mode === "grammar" ? pickGrammar() : null);
+
+/* ---------- 문법 ---------- */
+function showGrammar() {
+  const g = G.list[G.i];
+  G.locked = false;
+  $app.innerHTML = head() + `
+    <div class="card" style="text-align:left">
+      <div class="sub" style="margin-bottom:8px">✏️ ${g.topic} · 빈칸에 알맞은 것은?</div>
+      <div class="big" style="font-size:24px;line-height:1.4">${g.q.replace("___", '<span id="blank" style="border-bottom:3px solid var(--p);padding:0 14px">&nbsp;</span>')}</div>
+      <div id="gexp" style="display:none"></div>
+    </div>
+    <div class="opts">${g.opts.map((o, i) => `<button class="opt" data-a="gpick" data-i="${i}">${o}</button>`).join("")}</div>
+    <div id="gnext"></div>`;
+}
+act.gpick = (el) => {
+  if (G.locked) return;
+  G.locked = true;
+  const g = G.list[G.i], i = +el.dataset.i, ok = i === g.ans;
+  mark(g.id, ok);
+  document.querySelectorAll(".opt")[g.ans].classList.add("right");
+  if (!ok) el.classList.add("wrong", "shake");
+  const b = document.getElementById("blank");
+  b.textContent = g.opts[g.ans]; b.style.color = "var(--ok)"; b.style.fontWeight = "800";
+  const ex = document.getElementById("gexp");
+  ex.style.display = "block";
+  ex.innerHTML = `<div class="ex">${ok ? "👏 정답!" : "💡 아쉬워요!"} ${g.ko}<br><b>${g.why}</b></div>`;
+  document.getElementById("gnext").innerHTML =
+    `<button class="btn" style="width:100%;margin-top:14px" data-a="gnext">${G.i + 1 >= G.list.length ? "결과 보기" : "다음 →"}</button>`;
+  speak(g.q.replace("___", g.opts[g.ans]));
+};
+act.gnext = () => next();
 
 /* ---------- 카드 ---------- */
 function showCard() {
@@ -170,7 +213,7 @@ act.cardAns = (el) => {
 /* ---------- 퀴즈 ---------- */
 function showQuiz() {
   const x = G.list[G.i], enToKo = G.i % 2 === 0;
-  const others = shuffle(ALL.filter((y) => y.w !== x.w && y.m !== x.m));
+  const others = shuffle(ALL.filter((y) => y.lv === x.lv && y.w !== x.w && y.m !== x.m));
   const same = others.filter((y) => y.cat === x.cat);
   const wrong = [...same, ...others.filter((y) => y.cat !== x.cat)].slice(0, 3);
   const opts = shuffle([x, ...wrong]);
